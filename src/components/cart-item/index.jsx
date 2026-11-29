@@ -2,13 +2,23 @@ import { AiOutlinePlus, AiOutlineMinus, AiOutlineClose } from "react-icons/ai";
 
 // Styles
 import * as Styles from "./styles";
+import useCartStore from "../../store/cart";
 
 const CartItem = ({ product }) => {
-  const handleRemoveClick = () => {};
+  const { removeProduct, increaseProductQuantity, decreaseProductQuantity } =
+    useCartStore();
 
-  const handleIncreaseClick = () => {};
+  const handleRemoveClick = () => {
+    removeProduct(product.id);
+  };
 
-  const handleDecreaseClick = () => {};
+  const handleIncreaseClick = () => {
+    increaseProductQuantity(product.id);
+  };
+
+  const handleDecreaseClick = () => {
+    decreaseProductQuantity(product.id);
+  };
 
   return (
     <Styles.CartItemContainer>
